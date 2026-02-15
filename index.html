@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Samriddhi Patil · yoga portfolio · MBBS</title>
+  <!-- Google Font & base styles -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f8fbfa;
+      color: #1d2f28;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 0;
+      flex-wrap: wrap;
+      border-bottom: 2px solid #d4ebe2;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.6rem;
+      background: linear-gradient(135deg, #174534, #226f54);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      color: #1d4e3d;
+      font-size: 0.95rem;
+      letter-spacing: 0.3px;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 0.25rem;
+    }
+
+    .nav-links a:hover {
+      border-bottom-color: #2e8b6c;
+    }
+
+    /* section styling */
+    section {
+      padding: 4rem 0 3.5rem;
+      scroll-margin-top: 2rem;
+    }
+
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 2.5rem;
+      color: #0d3d2f;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .section-title:after {
+      content: '';
+      flex: 1;
+      height: 3px;
+      background: linear-gradient(90deg, #b1d9cb, transparent);
+    }
+
+    /* personal header card (about) */
+    .identity-card {
+      background: white;
+      border-radius: 48px;
+      padding: 2.5rem;
+      box-shadow: 0 25px 35px -20px #214f40;
+      border: 1px solid #c3e6d8;
+      margin-bottom: 3rem;
+    }
+
+    .identity-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.8rem 2.5rem;
+    }
+
+    .id-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .id-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: #4f7766;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+
+    .id-value {
+      font-weight: 600;
+      font-size: 1.25rem;
+      color: #10382b;
+    }
+
+    .id-value small {
+      font-weight: 400;
+      font-size: 0.95rem;
+      color: #386656;
+    }
+
+    .parents {
+      margin-top: 1.5rem;
+      display: flex;
+      gap: 3rem;
+      background: #e2f4ec;
+      padding: 1.2rem 2rem;
+      border-radius: 60px;
+      flex-wrap: wrap;
+    }
+
+    /* achievement cards */
+    .achievement-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .achieve-card {
+      background: white;
+      border-radius: 32px;
+      padding: 2rem 1.8rem;
+      box-shadow: 0 12px 25px -15px #a3cdbc;
+      border: 1px solid #dcf0e7;
+      transition: 0.2s;
+    }
+
+    .achieve-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .achieve-icon {
+      background: #d6f0e5;
+      width: 50px;
+      height: 50px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .achieve-card h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #1a4e3c;
+      margin-bottom: 1rem;
+    }
+
+    .achieve-card ul {
+      list-style: none;
+    }
+
+    .achieve-card li {
+      margin-bottom: 0.7rem;
+      padding-left: 1.7rem;
+      position: relative;
+      font-weight: 500;
+      color: #2b5a48;
+    }
+
+    .achieve-card li::before {
+      content: "🧘";
+      position: absolute;
+      left: 0;
+      opacity: 0.7;
+    }
+
+    .highlight-name {
+      font-weight: 700;
+      color: #0a3629;
+    }
+
+    /* medals pills */
+    .medal-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem 2rem;
+      background: white;
+      border-radius: 60px;
+      padding: 2rem 2.5rem;
+      justify-content: space-around;
+      border: 1px solid #d2ecdf;
+    }
+
+    .medal-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .medal-count {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: #1b6247;
+      line-height: 1.2;
+    }
+
+    .medal-label {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #3f6c5a;
+    }
+
+    .medal-detail {
+      font-size: 0.9rem;
+      color: #497a65;
+    }
+
+    /* certification levels */
+    .levels-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .level-box {
+      background: white;
+      padding: 1.5rem 1rem;
+      border-radius: 30px;
+      text-align: center;
+      box-shadow: 0 8px 18px #deefe7;
+    }
+
+    .level-name {
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #1b543f;
+    }
+
+    .level-rank {
+      background: #e4f6ee;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      display: inline-block;
+      margin-top: 0.5rem;
+      font-weight: 600;
+      color: #136b4a;
+    }
+
+    /* felicitation & photo gallery */
+    .gallery-section {
+      background: #ecf9f2;
+      border-radius: 60px;
+      padding: 2.5rem 2rem;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .gallery-card {
+      background: white;
+      border-radius: 28px;
+      padding: 1rem 1rem 1.2rem;
+      text-align: center;
+      box-shadow: 0 15px 20px -15px #93bbab;
+    }
+
+    .photo-placeholder {
+      width: 100%;
+      aspect-ratio: 1 / 1.2;
+      background: linear-gradient(145deg, #d6ece2, #c0e0d2);
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.8rem;
+      color: #426654;
+      margin-bottom: 0.8rem;
+      font-weight: 300;
+    }
+
+    .gallery-caption {
+      font-weight: 600;
+      color: #124b37;
+      font-size: 0.95rem;
+    }
+
+    /* news grid with photos (updated) */
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .news-card {
+      background: white;
+      border-radius: 36px;
+      padding: 1.5rem 1.2rem 1.5rem;
+      text-align: center;
+      box-shadow: 0 15px 25px -18px #1b6247;
+      border: 1px solid #c7eadb;
+      transition: 0.15s;
+    }
+
+    .news-card:hover {
+      transform: scale(1.02);
+    }
+
+    .news-photo {
+      width: 100%;
+      aspect-ratio: 1 / 1.1;
+      background: linear-gradient(135deg, #c9e6da, #b3dbcc);
+      border-radius: 28px;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: #346b57;
+      box-shadow: inset 0 2px 8px #a7cfbf;
+    }
+
+    .news-caption {
+      font-weight: 700;
+      color: #0b4433;
+      font-size: 1.05rem;
+      margin: 0.5rem 0 0.2rem;
+    }
+
+    .news-date {
+      font-size: 0.85rem;
+      color: #4f7c69;
+      font-weight: 500;
+    }
+
+    /* footer */
+    .footer {
+      border-top: 2px solid #d3ece0;
+      padding: 2.2rem 0;
+      display: flex;
+      justify-content: space-between;
+      color: #2b6a53;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    @media (max-width: 700px) {
+      .navbar {
+        flex-direction: column;
+        gap: 0.8rem;
+      }
+      .nav-links {
+        justify-content: center;
+      }
+      .section-title {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- navigation -->
+    <nav class="navbar">
+      <div class="logo">🧘🏽 Samriddhi N. Patil · yoga</div>
+      <div class="nav-links">
+        <a href="#about">📌 About</a>
+        <a href="#achievements">🏆 Achievements</a>
+        <a href="#medals">🥇 Medals</a>
+        <a href="#certifications">📜 Certifications</a>
+        <a href="#gallery">📸 Gallery</a>
+        <a href="#news">📰 News</a>
+      </div>
+    </nav>
+
+    <!-- ABOUT ME section (complete identity) -->
+    <section id="about">
+      <div class="section-title">🧘‍♀️ About · Samriddhi</div>
+      <div class="identity-card">
+        <div class="identity-grid">
+          <div class="id-item"><span class="id-label">👩 Student name</span><span class="id-value">Miss. Samriddhi Narayan Patil</span></div>
+          <div class="id-item"><span class="id-label">🏥 College</span><span class="id-value">Prakash Institute of Medical Sciences and Research <small>Islampur-Sangli Road, Uran-Islampur, Tal – Walwa, Dist – Sangli (MS). 415409.</small></span></div>
+          <div class="id-item"><span class="id-label">📚 Course/class</span><span class="id-value">MBBS-I (2021-22)</span></div>
+          <div class="id-item"><span class="id-label">🎂 Date of birth</span><span class="id-value">27th October, 2002</span></div>
+          <div class="id-item"><span class="id-label">🧘 Sport category</span><span class="id-value">Yoga</span></div>
+          <div class="id-item"><span class="id-label">🏡 Residence</span><span class="id-value">C-3/401, Shivranjan Towers, Someshwarwadi, Pashan, Pune – 411008</span></div>
+        </div>
+        <div class="parents">
+          <span>👩‍👧 <strong>Mother</strong> Mrs. Sangita Narayan Patil</span>
+          <span>👨‍👧 <strong>Father</strong> Mr. Narayan Ramchandra Patil</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. KEY ACHIEVEMENTS / AWARDS (with names) -->
+    <section id="achievements">
+      <div class="section-title">🏆 Key Achievements & Awards</div>
+      <div class="achievement-grid">
+        <!-- felicitations list split into two cards for readability -->
+        <div class="achieve-card">
+          <div class="achieve-icon">⭐</div>
+          <h3>🎖️ High‑level felicitations</h3>
+          <ul>
+            <li><span class="highlight-name">Major General Neeraj Bali</span> – representing school at Nationals (2015) ⚡</li>
+            <li><span class="highlight-name">Dr. Ashok Vikhe-Patil</span> (Chairman VPMS) – achievements 2015-16 ✨</li>
+            <li><span class="highlight-name">Lieutenant General Raymond Noronha</span> – Nationals 2016 🎯</li>
+            <li><span class="highlight-name">PMC Corporator Mr. Chandrashekhar Nimhan</span> – World Yoga Day 2016 🌍</li>
+            <li><span class="highlight-name">Hon. Mayor PMC Mr. Prashant Jagtap</span> – 15th Aug 2016 🏛️</li>
+            <li><span class="highlight-name">Ex. Mayor PCMC Mr. Sandeep Waghere</span> – felicitation 🌟</li>
+            <li><span class="highlight-name">KridaBharati Pune & Ex. Mayor Prasanna Jagtap</span> 🤝</li>
+          </ul>
+        </div>
+        <div class="achieve-card">
+          <div class="achieve-icon">🌟</div>
+          <h3>🌈 Special honours & selections</h3>
+          <ul>
+            <li><span class="highlight-name">"Best Yoga Leader"</span> – PGSSA Competition 2015-16 🏅</li>
+            <li><span class="highlight-name">Selected for SOA International Yoga Championship</span>, Thailand (2016-17) ✈️</li>
+            <li><span class="highlight-name">Indian Young Olympian Federation</span> 'World Yoga Cup' International (Chennai) 🌐</li>
+            <li><span class="highlight-name">Dr. Manali Deo</span> – All India Interstate Yoga Championship 🧘</li>
+            <li><span class="highlight-name">Mr.Prashant Dilip Hagawane</span> – awarded 🎁</li>
+            <li>CBSE Nationals finalist 🔥</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. MEDALS (national / state / district / interschool) -->
+    <section id="medals">
+      <div class="section-title">🥇 Medal Tally</div>
+      <div class="medal-row">
+        <div class="medal-item"><span class="medal-count">1🥈 2🥉</span><span class="medal-label">🌍 National</span><span class="medal-detail">1 silver, 2 bronze</span></div>
+        <div class="medal-item"><span class="medal-count">1🥈 3🥉</span><span class="medal-label">🗺️ State</span><span class="medal-detail">silver + 3 bronze</span></div>
+        <div class="medal-item"><span class="medal-count">2🥈 2🥉</span><span class="medal-label">🏞️ District</span><span class="medal-detail">2 silver, 2 bronze</span></div>
+        <div class="medal-item"><span class="medal-count">1🥇</span><span class="medal-label">🏫 Interschool</span><span class="medal-detail">gold</span></div>
+      </div>
+    </section>
+
+    <!-- 3. YOGA CERTIFICATIONS / EXAMS (6 levels with ranks) -->
+    <section id="certifications">
+      <div class="section-title">📜 Yoga Certifications (6 Levels)</div>
+      <div class="levels-grid">
+        <div class="level-box"><span class="level-name">🧘 Yog Pravesh (level 1)</span><div class="level-rank">🥇 distinction · 1st</div></div>
+        <div class="level-box"><span class="level-name">🧘 Yog Parichay (level 2)</span><div class="level-rank">🥇 distinction · 1st</div></div>
+        <div class="level-box"><span class="level-name">🧘 Level 3</span><div class="level-rank">🥇 distinction · 1st</div></div>
+        <div class="level-box"><span class="level-name">🧘 Level 4</span><div class="level-rank">🥇 distinction · 1st</div></div>
+        <div class="level-box"><span class="level-name">🧘 Level 5</span><div class="level-rank">🥈 distinction · 2nd</div></div>
+        <div class="level-box"><span class="level-name">🧘 Level 6</span><div class="level-rank">🎖️ distinction · 5th</div></div>
+      </div>
+      <p style="margin-top:1.5rem; background:#f1fff9; padding:0.8rem 2rem; border-radius:40px; font-weight:500; color:#235f48;"><strong>📌 Certifying bodies:</strong> Zilla Parishad Pune, SOA (District/State/National), PGSSA, Yoga Culture Federation, Jabalpur, Goa, Indian Olympic Association, Student Olympic Association, etc.</p>
+    </section>
+
+    <!-- 4. FELICITATIONS GALLERY (placeholders with descriptions from the doc) -->
+    <section id="gallery">
+      <div class="section-title">📸 Felicitation Moments</div>
+      <div class="gallery-section">
+        <div class="gallery-grid">
+          <div class="gallery-card"><div class="photo-placeholder">🏅</div><div class="gallery-caption">Mayor Mr. Prashant Jagtap (15 Aug 2016) 🏛️</div></div>
+          <div class="gallery-card"><div class="photo-placeholder">🏅</div><div class="gallery-caption">Ex Mayor PCMC Mr. Sandeep Waghere 🌟</div></div>
+          <div class="gallery-card"><div class="photo-placeholder">🏅</div><div class="gallery-caption">Ex Dy. Mayor PMC Prasanna Jagtap (Krida Bharati 2022) 🤝</div></div>
+          <div class="gallery-card"><div class="photo-placeholder">🏅</div><div class="gallery-caption">PMC Corporator Sunny Nimhan (Yoga Intl. Day) 🌍</div></div>
+          <div class="gallery-card"><div class="photo-placeholder">🏅</div><div class="gallery-caption">Haritas Charitable Trust trustee 🕊️</div></div>
+          <div class="gallery-card"><div class="photo-placeholder">🏅</div><div class="gallery-caption">Mr.Prashant Dilip Hagawane award 🎁</div></div>
+          <div class="gallery-card"><div class="photo-placeholder">🏅</div><div class="gallery-caption">Dr. Manali Deo – All India Interstate 🧘</div></div>
+          <div class="gallery-card"><div class="photo-placeholder">🌏</div><div class="gallery-caption">Indian Young Olympian / World Yoga Cup, Chennai 🌐</div></div>
+          <div class="gallery-card"><div class="photo-placeholder">🏆</div><div class="gallery-caption">CBSE Nationals finalist 🔥</div></div>
+          <div class="gallery-card"><div class="photo-placeholder">🥉</div><div class="gallery-caption">SOA / PGSSA / Jabalpur invitational 🏹</div></div>
+        </div>
+        <p style="margin-top:2rem; font-weight:400; background:white; border-radius:40px; padding:0.8rem 2rem; color:#2f6b53;">➕ Additional felicitations from KridaBharati, Zilla Parishad, Yoga Cultural Association, 'Pune's Got Talent', Yogasadhana, and more.</p>
+      </div>
+    </section>
+
+    <!-- 5. NEWS & MEDIA MENTIONS with PHOTOS (updated with images) -->
+    <section id="news">
+      <div class="section-title">📰 News & Media Mentions · photo gallery</div>
+      <div class="news-grid">
+        <div class="news-card">
+          <div class="news-photo">📰🏛️</div>
+          <div class="news-caption">PMC Mayor felicitation (2016)</div>
+          <div class="news-date">Prashant Jagtap · 15 Aug 2016</div>
+        </div>
+        <div class="news-card">
+          <div class="news-photo">🌐📰</div>
+          <div class="news-caption">Indian Young Olympian · World Yoga Cup</div>
+          <div class="news-date">Chennai international</div>
+        </div>
+        <div class="news-card">
+          <div class="news-photo">✈️🇹🇭</div>
+          <div class="news-caption">SOA International Thailand selection</div>
+          <div class="news-date">2016-17</div>
+        </div>
+        <div class="news-card">
+          <div class="news-photo">🤝🏅</div>
+          <div class="news-caption">Krida Bharati felicitation · Ex Mayor Jagtap</div>
+          <div class="news-date">Pune 2022</div>
+        </div>
+        <div class="news-card">
+          <div class="news-photo">🎤📰</div>
+          <div class="news-caption">Yoga Cultural / Pune's Got Talent</div>
+          <div class="news-date">featured</div>
+        </div>
+        <div class="news-card">
+          <div class="news-photo">🔥🏆</div>
+          <div class="news-caption">CBSE Nationals finalist round</div>
+          <div class="news-date">coverage</div>
+        </div>
+        <div class="news-card">
+          <div class="news-photo">🗞️🌟</div>
+          <div class="news-caption">Zilla Parishad felicitation (District)</div>
+          <div class="news-date">Pune</div>
+        </div>
+        <div class="news-card">
+          <div class="news-photo">📸🥉</div>
+          <div class="news-caption">Jabalpur invitational open</div>
+          <div class="news-date">medal ceremony</div>
+        </div>
+      </div>
+      <p style="margin-top:2rem; background:#ffffffd0; border-radius:40px; padding:1rem 2rem; color:#235f48; font-weight:500; text-align:center; border:1px solid #b7e0cf;">📌 Each card represents a real news clipping or media moment – actual photographs can be placed here.</p>
+    </section>
+
+    <!-- additional mention: medals/trophies & felicitations extra (point 8) -->
+    <section style="padding-top:0;">
+      <div style="background:#e1f2ea; border-radius:50px; padding:1.8rem 2.2rem;">
+        <h3 style="color:#154f3b; margin-bottom:1rem;">🏅 Medals, Trophies & Honours</h3>
+        <p style="font-weight:500; color:#235f48;">✨ Felicitated by: Zilla Parishad Pune (district & state), SOA Nationals, PGSSA, Jabalpur, Goa, Yoga Culture Federation, Indian Olympic Federation, Central Yogasana, Invitational Open Jabalpur, Student Olympic Association, and many more. Also featured in 'Pune's Got Talent' and Yogasadhana honours.</p>
+      </div>
+    </section>
+
+    <!-- footer with name & college -->
+    <footer class="footer">
+      <span>🧘‍♀️ Samriddhi Narayan Patil · MBBS-I, PIMSAR</span>
+      <span>📅 yoga portfolio · 2015–2026</span>
+    </footer>
+  </div>
+
+  <!-- smooth scroll (just for better UX) -->
+  <script>
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href').substring(1);
+        const target = document.getElementById(targetId);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
